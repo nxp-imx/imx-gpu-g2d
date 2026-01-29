@@ -1,0 +1,8 @@
+Package:                   imx-gpu-g2d.git
+Outgoing License:          BSD 3-clause "New" or "Revised" License
+License Files:             COPYING
+Package Category:          Graphics
+Type of content:           Source code
+Description and comments:  A 2D graphics processing project based on the Vivante G2D graphics acceleration library
+Release Location:          https://github.com/nxp-imx/imx-gpu-g2d -b imx_2.5
+Origin:                    NXP (BSD-3-Clause)
