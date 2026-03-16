@@ -1,5 +1,5 @@
+ifeq ($(BOARD_SOC_CLASS),IMX8)
 LOCAL_PATH := $(call my-dir)
-include $(LOCAL_PATH)/../../../driver/Android.mk.def
 
 G2D_LOCAL_PATH := $(LOCAL_PATH)
 COMMITNR :=$(shell cd $(G2D_LOCAL_PATH)/../../../; git rev-parse HEAD | cut -c -7)
@@ -18,11 +18,10 @@ LOCAL_CFLAGS += -Wno-date-time
 
 LOCAL_SHARED_LIBRARIES := libutils libc liblog libGAL libEGL libcutils
 
-LOCAL_C_INCLUDES := $(LOCAL_PATH)/../include\
-	$(LOCAL_PATH)/inc\
-	$(AQROOT)/driver/android/gralloc \
-	$(AQROOT)/sdk/inc \
-	$(AQROOT)/hal/inc
+LOCAL_CFLAGS += -I $(LOCAL_PATH)/../include \
+	-I $(LOCAL_PATH)/inc \
+	-I $(FSL_PROPRIETARY_PATH)/fsl-proprietary/include/hal/inc
+
 
 USE_OPENCL ?= 1
 ifeq (0, 1)
@@ -44,3 +43,4 @@ LOCAL_MODULE_TAGS    := optional
 LOCAL_VENDOR_MODULE  := true
 
 include $(BUILD_SHARED_LIBRARY)
+endif
