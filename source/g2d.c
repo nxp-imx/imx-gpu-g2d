@@ -1588,6 +1588,7 @@ static int g2d_blit_2d(void *handle, struct g2d_surfaceEx *srcEx, struct g2d_sur
         }
         dstFormat = gcvSURF_NV61;
         uStride = dst->stride;
+        break;
       default:
         g2d_printf("%s, line%d: Invalid dst format %d!\n", __FUNCTION__, __LINE__, dst->format);
         return -1;
