@@ -3530,6 +3530,8 @@ int g2d_copy(void *handle, struct g2d_buf *d, struct g2d_buf* s, int size)
     int dither=0, blending=0;
   //  struct g2d_buf_context *bufctx = NULL;
 
+    if(!s->buf_vaddr || !d->buf_vaddr) return -1;
+
 #ifdef GC320_READ_STRIDE
     if(size >= (int)(GC320_READ_STRIDE * PAGE_SIZE * 2))
     {
@@ -3609,8 +3611,6 @@ int g2d_copy(void *handle, struct g2d_buf *d, struct g2d_buf* s, int size)
 
     if(blit_size == size) return 0;
 
-    if(!s->buf_vaddr || !d->buf_vaddr) return -1;
-
     if((size - blit_size) >= width * 4)
     {
         struct g2d_buf subd,subs;
@@ -3628,8 +3628,10 @@ int g2d_copy(void *handle, struct g2d_buf *d, struct g2d_buf* s, int size)
         return g2d_copy(handle, &subd, &subs, size - blit_size);
     }
 
-    memcpy((void*)(gcmPTR2SIZE(d->buf_vaddr) + blit_size), (void*)(gcmPTR2SIZE(s->buf_vaddr) + blit_size), size - blit_size);
-
+    if (size > blit_size)
+    {
+        memcpy((void*)(gcmPTR2SIZE(d->buf_vaddr) + blit_size), (void*)(gcmPTR2SIZE(s->buf_vaddr) + blit_size), size - blit_size);
+    }
 #if 0 //disable below code since cache flush may require page-alignment, the better method is to invalidate destination buffer before copy
     //flush cache for the cacheable memory
     bufctx = (struct g2d_buf_context *)d->buf_handle;
@@ -3940,6 +3942,11 @@ int g2d_buf_export_fd(struct g2d_buf *buf)
 {
     gceSTATUS status = gcvSTATUS_OK;
     gctINT32 fd = -1;
+
+    if (!buf || !buf->buf_handle) {
+        return -1;
+    }
+
     struct g2d_buf_context *bufctx = buf->buf_handle;
 
     status = gcoHAL_ExportVideoMemory(gcmPTR_TO_UINT64(bufctx->handle),
