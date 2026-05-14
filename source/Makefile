@@ -25,7 +25,7 @@ OBJS := g2d.o os/linux/g2d_utils.o os/linux/g2d_allocator.o
 
 #API version
 SONAME_VERSION := 2
-API_VERSION := $(SONAME_VERSION).5.0
+API_VERSION := $(SONAME_VERSION).6.0
 
 #Library name used in application
 LIBRARY := libg2d.so
