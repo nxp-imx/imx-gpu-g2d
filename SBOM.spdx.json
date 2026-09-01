@@ -2,23 +2,23 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-06-24T07:24:39Z",
+    "created": "2026-08-25T03:33:30Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.28"
   },
-  "name": "imx-gpu-g2d-android-16.0.0_2.0.0",
+  "name": "imx-gpu-g2d-lf-6.18.37-2.1.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/3de6512c-a813-4d0d-8225-233d2cbfaa8a",
+  "documentNamespace": "https://nxp.com/spdx/dcd01d66-0f35-4fdd-acb9-343490929b1b",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-3de6512c-a813-4d0d-8225-233d2cbfaa8a",
+      "SPDXID": "SPDXRef-package-dcd01d66-0f35-4fdd-acb9-343490929b1b",
       "name": "imx-gpu-g2d",
-      "versionInfo": "android-16.0.0_2.0.0",
+      "versionInfo": "lf-6.18.37-2.1.0",
       "licenseConcluded": "(BSD-3-Clause)",
       "licenseDeclared": "(BSD-3-Clause)",
-      "downloadLocation": "https://github.com/nxp-imx/imx-gpu-g2d",
+      "downloadLocation": "https://github.com/nxp-imx/imx-gpu-g2d -b lf-6.18.37-2.1.0",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
@@ -29,7 +29,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-3de6512c-a813-4d0d-8225-233d2cbfaa8a"
+      "relatedSpdxElement": "SPDXRef-package-dcd01d66-0f35-4fdd-acb9-343490929b1b"
     }
   ]
 }
