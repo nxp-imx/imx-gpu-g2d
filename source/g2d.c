@@ -173,7 +173,7 @@ struct g2d_buf_context
 {
     void *handle;
     int  cacheable;
-    int  physical;
+    gctUINT32  physical;
 };
 
 #if ENABLE_OPENCL_CONVERSION
@@ -3898,11 +3898,11 @@ struct g2d_buf * g2d_alloc(int size, int cacheable)
 
     bufctx->handle = (void*)bufHandle;
     bufctx->cacheable = cacheable;
-    bufctx->physical = (int)physAddr;
+    bufctx->physical = physAddr;
 
     buf->buf_handle = (void*)bufctx;
     buf->buf_vaddr = (void *)virtAddr;
-    buf->buf_paddr = (int)physAddr;
+    buf->buf_paddr = (g2d_phys_addr_t)physAddr;
     buf->buf_size = (int)Bytes;
 
     return buf;

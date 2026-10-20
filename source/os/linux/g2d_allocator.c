@@ -149,7 +149,7 @@ struct g2d_buf *g2d_buf_from_fd(int fd) {
         return NULL;
     }
 
-    buf->buf_paddr = (int)physAddr;
+    buf->buf_paddr = (g2d_phys_addr_t)physAddr;
     buf->buf_size = size;
     buf->buf_handle = NULL;
     buf->buf_vaddr = NULL;
