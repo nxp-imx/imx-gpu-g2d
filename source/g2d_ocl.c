@@ -625,7 +625,7 @@ static cl_int BuildProgram (cl_program *program, cl_device_id *device_id,
         if(error != CL_SUCCESS)
         {
             printf("clGetProgramInfo failed\n");
-            exit(-1);
+            return CL_ERROR;
         }
 
         printf("buildBinarySize = %zu\n", build_binary_size);
@@ -634,7 +634,7 @@ static cl_int BuildProgram (cl_program *program, cl_device_id *device_id,
         if(build_binary == NULL)
         {
             perror("malloc");
-            exit(-1);
+            return CL_ERROR;
         }
 
         error = clGetProgramInfo((* program),
@@ -647,7 +647,7 @@ static cl_int BuildProgram (cl_program *program, cl_device_id *device_id,
         {
             printf("clGetProgramInfo failed\n");
             free(build_binary);
-            exit(-1);
+            return CL_ERROR;
         }
 
         fp_binary = fopen(fullFileName, "wb");
